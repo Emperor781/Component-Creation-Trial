@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    
+</head>
+<body>
+    <div class="form">
+        <label for="name">Name:</label><br>
+        <input id="name"><br><br>
+        <label for="price">Price:</label><br>
+        <input type="number" id="price"><br><br>
+        <label for="quantity">Quantity:</label><br>
+        <input id="quantity" type="number"><br><br>
+
+        <button class="submit" type="submit">+Add to cart</button>
+
+    </div>
+
+    <br><br>
+
+    <div class="table">
+        <table>
+            <thead><th>Name</th><th>Price</th><th>Quantity</th></thead>
+
+            <tfoot><td></td><td>Total:</td><td id="sum"></td></tfoot>
+        </table>
+
+        <div class="discount">
+            <label for="dis">Discount Code:</label>
+            <input type="text" id="dis"><br>
+            <button type="button" id="apply">Apply Discount</button>
+        </div>
+
+
+        <script>
+            let submit=document.querySelector('.submit');
+            let summ=document.querySelector('#sum');
+            let table=document.querySelector('table')
+
+            let sum=0;
+
+            let discount=[['NEW10', 10],['OLD15', 15]]
+            summ.textContent=sum;
+
+            submit.addEventListener('click',()=>{
+                // alert('submitted')
+
+                let name=document.querySelector('#name').value
+                let price=document.querySelector('#price').value
+                let quantity=document.querySelector('#quantity').value
+
+                let tr=document.createElement('tr')
+                let td1=document.createElement('td')
+                let td2=document.createElement('td')
+                let td3=document.createElement('td')
+
+                td1.textContent=name;
+                td2.textContent=price;
+                td3.textContent=quantity;
+                
+
+                tr.appendChild(td1)
+                tr.appendChild(td2)
+                tr.appendChild(td3)
+
+                table.appendChild(tr)
+
+
+
+                sum+=price*quantity;
+                summ.textContent=sum;
+
+                let Code=document.querySelector('#dis').value
+                 let btn=document.querySelector('#apply');
+
+                btn.addEventListener('click',()=>{
+                for(let ch of discount)
+                {
+                if(ch[0]==Code)
+                sum=sum*(100-ch[1])/100
+                summ.textContent=sum;
+
+                }
+
+
+                })
+
+            
+            })
+
+
+        </script>
+    </div>
+</body>
+</html>
